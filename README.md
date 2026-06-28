@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Android Root Hub
 
-## Getting Started
+A modern, SEO-optimized web app that teaches users how to **root, unroot, and debloat** Android devices — with honest, device-specific guidance and the warranty / data-wipe / brick-risk warnings most guides skip.
 
-First, run the development server:
+> Educational content. Rooting can void your warranty, wipe your data, and brick your device. Always back up first and only flash images that match your exact model.
+
+## Features
+
+- **Landing page** — hero, popular devices, latest guides, FAQ, safety warnings, Root Assistant CTA
+- **Root guide** (`/root`) — searchable, device-specific Magisk flow (bootloader status, requirements, tools, step-by-step, resources)
+- **Unroot guide** (`/unroot`) — temporary unroot, full Magisk removal, factory reset, restore stock, relock bootloader
+- **Remove system apps** (`/remove-apps`) — ADB debloat (`pm uninstall --user 0`) with Developer Options, plus no-root methods
+- **Device database** (`/devices`) — 12 brands → models → detailed guides, with documented bootloader policies
+- **Blog** (`/blog`) — SEO articles (is rooting safe, Magisk setup, fixing bootloops, common errors)
+- **Root Assistant** — floating AI-style chatbot grounded in the verified device database (no hallucinated steps)
+- **SEO** — metadata, OpenGraph, sitemap, robots, JSON-LD (WebSite / FAQ / HowTo / Article)
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript
+- Tailwind CSS v4 + shadcn/ui-style components (Radix primitives)
+- Framer Motion + Lucide icons
+- Dark-first design with glassmorphism
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/          App Router pages, API routes, SEO files (sitemap/robots)
+components/    ui/ (primitives), layout/, home/, shared/, guides/, blog/, assistant/
+lib/          data/ (brands, guides, blog, faqs), utils, site config, assistant logic
+types/        shared TypeScript domain types
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Roadmap
 
-## Learn More
+- Live web-research engine (XDA / OEM docs / Magisk releases) feeding the guides & assistant
+- Admin dashboard (add/edit guides, blog, analytics, search trends)
+- Prisma + PostgreSQL persistence
 
-To learn more about Next.js, take a look at the following resources:
+## Disclaimer
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Bootloader policies and steps are grounded in widely documented, manufacturer-level realities. Always verify against your exact model and official sources before flashing.
